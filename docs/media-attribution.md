@@ -43,10 +43,10 @@ embedding the fonts in rendered images and video.
 
 ## License of the generated media
 
-`manifest.json` currently declares the media as **CC BY 4.0 (StoryVerse
-project)**. That was a default chosen during development. The repository
-owner should confirm or change it before publishing; the code itself has no
-license file yet.
+The generated videos, posters, backdrops and audio in `content/media/` are
+licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
+(CC BY 4.0), as `manifest.json` records. The code is under the MIT License
+(see [`LICENSE`](../LICENSE)).
 
 ## Budget
 

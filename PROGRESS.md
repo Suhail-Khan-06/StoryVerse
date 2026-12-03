@@ -46,7 +46,6 @@ Last updated: 2026-12-03.
 | Release APK via Gradle | Not started (same constraint). |
 | GitHub remote, push, Actions run | Waiting for the owner's approval. |
 | Cloudflare Pages / Render deployment | Waiting for the owner's accounts and approval. |
-| Project license (code) and media license confirmation | Owner's decision. |
 
 ## Known limitations
 

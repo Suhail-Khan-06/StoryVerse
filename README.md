@@ -125,3 +125,9 @@ end-to-end tests run in Google Chrome.
 - [Learning guide](docs/learning-guide.md): a guided tour of the codebase
 - [Demo script](docs/demo-script.md): a two-minute walkthrough
 - [Progress](PROGRESS.md): status and open items
+
+## License
+
+Code: [MIT](LICENSE). Generated media in `content/media/`: CC BY 4.0. Fonts
+rendered into the media: SIL OFL 1.1. See
+[docs/media-attribution.md](docs/media-attribution.md).
