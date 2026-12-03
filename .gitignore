@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment & secrets — never commit
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+credentials.json
+google-services.json
+keystore.properties
+
+# Expo / React Native build output
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/android/
+mobile/ios/
+mobile/*.apk
+mobile/*.aab
+*.tsbuildinfo
+mobile/coverage/
+
+# Backend runtime artefacts (rebuilt deterministically from content/stories.json)
+backend/data/*.db
+backend/data/*.db-*
+
+# Playwright
+mobile/test-results/
+mobile/playwright-report/
+mobile/blob-report/
+mobile/playwright/.cache/
+
+# Media intermediates (final MP4/JPG files are committed)
+content/media/.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+release/

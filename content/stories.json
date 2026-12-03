@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "sci-fi", "name": "Science Fiction", "description": "Signals, stations and the edges of the known." },
+    { "id": "mystery", "name": "Mystery", "description": "Quiet places that should not exist." },
+    { "id": "thriller", "name": "Thriller", "description": "One night, one decision, no way back." }
+  ],
+  "stories": [
+    {
+      "id": "the-signal",
+      "title": "The Signal",
+      "tagline": "Something out there is answering.",
+      "synopsis": "On a remote plateau, a decommissioned radio array wakes up and starts receiving a pattern no one has heard before. A night operator has to decide whether to follow the signal to the abandoned relay station or get as far away as possible.",
+      "genre": "sci-fi",
+      "featured": true,
+      "version": 1,
+      "posterUrl": "media/the-signal/poster.jpg",
+      "backdropUrl": "media/the-signal/backdrop.jpg",
+      "startSceneId": "signal-01",
+      "scenes": [
+        {
+          "id": "signal-01",
+          "title": "The Mysterious Signal",
+          "videoUrl": "media/the-signal/signal-01.mp4",
+          "durationSeconds": 18,
+          "isEnding": false,
+          "decisionPrompt": "The pattern repeats every eleven seconds. What do you do?",
+          "visual": { "preset": "observatory", "seed": 11 },
+          "narration": [
+            "02:14. Array Seven was switched off nine years ago.",
+            "Tonight it is receiving.",
+            "The pattern repeats every eleven seconds.",
+            "Its source: the old relay station on the ridge."
+          ],
+          "choices": [
+            { "id": "signal-01-investigate", "label": "Investigate the abandoned station", "nextSceneId": "signal-02" },
+            { "id": "signal-01-escape", "label": "Leave the plateau now", "nextSceneId": "signal-03" }
+          ]
+        },
+        {
+          "id": "signal-02",
+          "title": "The Abandoned Station",
+          "videoUrl": "media/the-signal/signal-02.mp4",
+          "durationSeconds": 18,
+          "isEnding": false,
+          "decisionPrompt": "The console is still warm. The transmitter is armed.",
+          "visual": { "preset": "corridor", "seed": 22 },
+          "narration": [
+            "The relay station door is unlocked.",
+            "The lights come on one by one, as if expected.",
+            "On the console: the same eleven-second pattern.",
+            "A transmit key, waiting for a reply."
+          ],
+          "choices": [
+            { "id": "signal-02-reply", "label": "Transmit a reply", "nextSceneId": "signal-ending-contact" },
+            { "id": "signal-02-record", "label": "Copy the data and walk away", "nextSceneId": "signal-ending-lost" }
+          ]
+        },
+        {
+          "id": "signal-03",
+          "title": "Escaping the Area",
+          "videoUrl": "media/the-signal/signal-03.mp4",
+          "durationSeconds": 18,
+          "isEnding": false,
+          "decisionPrompt": "The station lights are still blinking in the mirror.",
+          "visual": { "preset": "highway", "seed": 33 },
+          "narration": [
+            "You take the service road down the mountain.",
+            "The radio in the truck catches the pattern.",
+            "Eleven seconds. Then again.",
+            "Behind you, the ridge is lighting up."
+          ],
+          "choices": [
+            { "id": "signal-03-return", "label": "Turn back toward the station", "nextSceneId": "signal-02" },
+            { "id": "signal-03-drive", "label": "Keep driving", "nextSceneId": "signal-ending-lost" }
+          ]
+        },
+        {
+          "id": "signal-ending-contact",
+          "title": "First Contact",
+          "videoUrl": "media/the-signal/signal-ending-contact.mp4",
+          "durationSeconds": 16,
+          "isEnding": true,
+          "visual": { "preset": "contact", "seed": 44 },
+          "narration": [
+            "You press the key and send the pattern back.",
+            "Eleven seconds of silence.",
+            "Then every dish on the plateau turns at once.",
+            "Ending: First Contact."
+          ],
+          "choices": []
+        },
+        {
+          "id": "signal-ending-lost",
+          "title": "The Lost Transmission",
+          "videoUrl": "media/the-signal/signal-ending-lost.mp4",
+          "durationSeconds": 16,
+          "isEnding": true,
+          "visual": { "preset": "static", "seed": 55 },
+          "narration": [
+            "By morning the array is silent again.",
+            "The recording plays back as static.",
+            "Whatever was calling has stopped.",
+            "Ending: The Lost Transmission."
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "beyond-the-door",
+      "title": "Beyond the Door",
+      "tagline": "It was not there yesterday.",
+      "synopsis": "You come home to find a door in your hallway wall that has never existed. Warm light leaks from underneath it, and someone on the other side knows your name.",
+      "genre": "mystery",
+      "featured": false,
+      "version": 1,
+      "posterUrl": "media/beyond-the-door/poster.jpg",
+      "backdropUrl": "media/beyond-the-door/backdrop.jpg",
+      "startSceneId": "door-01",
+      "scenes": [
+        {
+          "id": "door-01",
+          "title": "The Door",
+          "videoUrl": "media/beyond-the-door/door-01.mp4",
+          "durationSeconds": 18,
+          "isEnding": false,
+          "decisionPrompt": "A voice says your name from the other side.",
+          "visual": { "preset": "doorway", "seed": 61 },
+          "narration": [
+            "Third floor. Your hallway. Your wall.",
+            "There was never a door here.",
+            "Light is leaking from underneath it.",
+            "Someone on the other side says your name."
+          ],
+          "choices": [
+            { "id": "door-01-open", "label": "Open the door", "nextSceneId": "door-ending-other" },
+            { "id": "door-01-leave", "label": "Walk away and sleep", "nextSceneId": "door-ending-morning" }
+          ]
+        },
+        {
+          "id": "door-ending-other",
+          "title": "The Other Room",
+          "videoUrl": "media/beyond-the-door/door-ending-other.mp4",
+          "durationSeconds": 16,
+          "isEnding": true,
+          "visual": { "preset": "meadow", "seed": 72 },
+          "narration": [
+            "Behind the door there is no room.",
+            "Only a field at golden hour, and lanterns rising.",
+            "The door closes gently behind you.",
+            "Ending: The Other Room."
+          ],
+          "choices": []
+        },
+        {
+          "id": "door-ending-morning",
+          "title": "An Ordinary Morning",
+          "videoUrl": "media/beyond-the-door/door-ending-morning.mp4",
+          "durationSeconds": 16,
+          "isEnding": true,
+          "visual": { "preset": "morning", "seed": 83 },
+          "narration": [
+            "You sleep without dreaming.",
+            "In the morning the wall is just a wall.",
+            "But the paint is still warm to the touch.",
+            "Ending: An Ordinary Morning."
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "the-last-ferry",
+      "title": "The Last Ferry",
+      "tagline": "Twelve passengers boarded. Eleven are on the manifest.",
+      "synopsis": "The last ferry of the night crosses a black, calm sea. Halfway across, the captain announces that the passenger count is wrong, and the lights below deck begin to fail.",
+      "genre": "thriller",
+      "featured": false,
+      "version": 1,
+      "posterUrl": "media/the-last-ferry/poster.jpg",
+      "backdropUrl": "media/the-last-ferry/backdrop.jpg",
+      "startSceneId": "ferry-01",
+      "scenes": [
+        {
+          "id": "ferry-01",
+          "title": "Last Departure",
+          "videoUrl": "media/the-last-ferry/ferry-01.mp4",
+          "durationSeconds": 18,
+          "isEnding": false,
+          "decisionPrompt": "The lights below deck flicker. Where do you go?",
+          "visual": { "preset": "sea", "seed": 91 },
+          "narration": [
+            "23:40. The last crossing of the night.",
+            "Twelve passengers boarded.",
+            "The captain counts eleven.",
+            "Below deck, the lights begin to fail."
+          ],
+          "choices": [
+            { "id": "ferry-01-deck", "label": "Stay on the open deck", "nextSceneId": "ferry-ending-harbour" },
+            { "id": "ferry-01-below", "label": "Go below deck", "nextSceneId": "ferry-ending-cabin" }
+          ]
+        },
+        {
+          "id": "ferry-ending-harbour",
+          "title": "Harbour Lights",
+          "videoUrl": "media/the-last-ferry/ferry-ending-harbour.mp4",
+          "durationSeconds": 16,
+          "isEnding": true,
+          "visual": { "preset": "harbour", "seed": 102 },
+          "narration": [
+            "You watch the far shore grow brighter.",
+            "The ferry docks. Everyone walks off.",
+            "You count them on the pier: twelve.",
+            "Ending: Harbour Lights."
+          ],
+          "choices": []
+        },
+        {
+          "id": "ferry-ending-cabin",
+          "title": "The Empty Cabin",
+          "videoUrl": "media/the-last-ferry/ferry-ending-cabin.mp4",
+          "durationSeconds": 16,
+          "isEnding": true,
+          "visual": { "preset": "cabin", "seed": 113 },
+          "narration": [
+            "Cabin 12 is open. The lamp is still swinging.",
+            "A coat on the bunk. A ticket dated tonight.",
+            "The name on the ticket is yours.",
+            "Ending: The Empty Cabin."
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ]
+}

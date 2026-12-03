@@ -1,0 +1,1112 @@
+{
+  "description": "Shared graph-validation cases for backend/app/graph.py and mobile/src/domain/story-engine. 'errors' is the exact set of error codes expected.",
+  "cases": [
+    {
+      "name": "valid diamond DAG",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "name": "missing start scene",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "zzz",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "MISSING_START_SCENE"
+      ]
+    },
+    {
+      "name": "scene key/id mismatch (duplicate id)",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "c",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "SCENE_ID_MISMATCH"
+      ]
+    },
+    {
+      "name": "duplicate choice id",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "DUPLICATE_CHOICE_ID"
+      ]
+    },
+    {
+      "name": "broken choice target",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "nowhere"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "BROKEN_CHOICE_TARGET"
+      ]
+    },
+    {
+      "name": "cross-story transition",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "e-x",
+                "label": "Go x",
+                "nextSceneId": "x"
+              }
+            ]
+          },
+          "x": {
+            "id": "x",
+            "storyId": "other",
+            "title": "X",
+            "videoUrl": "media/t/x.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "CROSS_STORY_TRANSITION",
+        "UNREACHABLE_SCENE"
+      ]
+    },
+    {
+      "name": "cycle",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-a",
+                "label": "Go a",
+                "nextSceneId": "a"
+              },
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "CYCLE_DETECTED"
+      ]
+    },
+    {
+      "name": "unreachable scene",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "orphan": {
+            "id": "orphan",
+            "storyId": "t",
+            "title": "Orphan",
+            "videoUrl": "media/t/orphan.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "UNREACHABLE_SCENE"
+      ]
+    },
+    {
+      "name": "non-ending scene without choices",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": []
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "DEAD_END_SCENE"
+      ]
+    },
+    {
+      "name": "ending with choices",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": [
+              {
+                "id": "d-e",
+                "label": "More",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "ENDING_HAS_CHOICES"
+      ]
+    },
+    {
+      "name": "zero duration",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 0,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "INVALID_MEDIA"
+      ]
+    },
+    {
+      "name": "unsupported video url",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              },
+              {
+                "id": "a-c",
+                "label": "Go c",
+                "nextSceneId": "c"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              }
+            ]
+          },
+          "c": {
+            "id": "c",
+            "storyId": "t",
+            "title": "C",
+            "videoUrl": "media/t/c.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "c-d",
+                "label": "Go d",
+                "nextSceneId": "d"
+              },
+              {
+                "id": "c-e",
+                "label": "Go e",
+                "nextSceneId": "e"
+              }
+            ]
+          },
+          "d": {
+            "id": "d",
+            "storyId": "t",
+            "title": "D",
+            "videoUrl": "media/t/d.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          },
+          "e": {
+            "id": "e",
+            "storyId": "t",
+            "title": "E",
+            "videoUrl": "media/t/e.txt",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "INVALID_MEDIA"
+      ]
+    },
+    {
+      "name": "no reachable ending",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {
+          "a": {
+            "id": "a",
+            "storyId": "t",
+            "title": "A",
+            "videoUrl": "media/t/a.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "a-b",
+                "label": "Go b",
+                "nextSceneId": "b"
+              }
+            ]
+          },
+          "b": {
+            "id": "b",
+            "storyId": "t",
+            "title": "B",
+            "videoUrl": "media/t/b.mp4",
+            "durationSeconds": 10,
+            "isEnding": false,
+            "choices": [
+              {
+                "id": "b-a",
+                "label": "Go a",
+                "nextSceneId": "a"
+              }
+            ]
+          },
+          "z": {
+            "id": "z",
+            "storyId": "t",
+            "title": "Z",
+            "videoUrl": "media/t/z.mp4",
+            "durationSeconds": 10,
+            "isEnding": true,
+            "choices": []
+          }
+        }
+      },
+      "errors": [
+        "CYCLE_DETECTED",
+        "UNREACHABLE_SCENE",
+        "NO_REACHABLE_ENDING"
+      ]
+    },
+    {
+      "name": "empty graph",
+      "graph": {
+        "storyId": "t",
+        "version": 1,
+        "startSceneId": "a",
+        "scenes": {}
+      },
+      "errors": [
+        "EMPTY_GRAPH"
+      ]
+    }
+  ]
+}
