@@ -1,0 +1,301 @@
+{
+  "generatedFrom": "content/stories.json",
+  "contentHash": "7d65153eae90a77a68632992f79a7768aedd9742bffc3c8606df549758fb3117",
+  "categories": [
+    {
+      "id": "sci-fi",
+      "name": "Science Fiction",
+      "description": "Signals, stations and the edges of the known.",
+      "storyCount": 1
+    },
+    {
+      "id": "mystery",
+      "name": "Mystery",
+      "description": "Quiet places that should not exist.",
+      "storyCount": 1
+    },
+    {
+      "id": "thriller",
+      "name": "Thriller",
+      "description": "One night, one decision, no way back.",
+      "storyCount": 1
+    }
+  ],
+  "stories": [
+    {
+      "id": "the-signal",
+      "title": "The Signal",
+      "tagline": "Something out there is answering.",
+      "synopsis": "On a remote plateau, a decommissioned radio array wakes up and starts receiving a pattern no one has heard before. A night operator has to decide whether to follow the signal to the abandoned relay station or get as far away as possible.",
+      "genre": "sci-fi",
+      "genreName": "Science Fiction",
+      "posterUrl": "media/the-signal/poster.jpg",
+      "backdropUrl": "media/the-signal/backdrop.jpg",
+      "featured": true,
+      "version": 1,
+      "sceneCount": 5,
+      "endingCount": 2,
+      "endings": [
+        {
+          "id": "signal-ending-contact",
+          "title": "First Contact"
+        },
+        {
+          "id": "signal-ending-lost",
+          "title": "The Lost Transmission"
+        }
+      ],
+      "duration": {
+        "minSeconds": 52.0,
+        "maxSeconds": 70.0
+      },
+      "startSceneId": "signal-01"
+    },
+    {
+      "id": "beyond-the-door",
+      "title": "Beyond the Door",
+      "tagline": "It was not there yesterday.",
+      "synopsis": "You come home to find a door in your hallway wall that has never existed. Warm light leaks from underneath it, and someone on the other side knows your name.",
+      "genre": "mystery",
+      "genreName": "Mystery",
+      "posterUrl": "media/beyond-the-door/poster.jpg",
+      "backdropUrl": "media/beyond-the-door/backdrop.jpg",
+      "featured": false,
+      "version": 1,
+      "sceneCount": 3,
+      "endingCount": 2,
+      "endings": [
+        {
+          "id": "door-ending-other",
+          "title": "The Other Room"
+        },
+        {
+          "id": "door-ending-morning",
+          "title": "An Ordinary Morning"
+        }
+      ],
+      "duration": {
+        "minSeconds": 34.0,
+        "maxSeconds": 34.0
+      },
+      "startSceneId": "door-01"
+    },
+    {
+      "id": "the-last-ferry",
+      "title": "The Last Ferry",
+      "tagline": "Twelve passengers boarded. Eleven are on the manifest.",
+      "synopsis": "The last ferry of the night crosses a black, calm sea. Halfway across, the captain announces that the passenger count is wrong, and the lights below deck begin to fail.",
+      "genre": "thriller",
+      "genreName": "Thriller",
+      "posterUrl": "media/the-last-ferry/poster.jpg",
+      "backdropUrl": "media/the-last-ferry/backdrop.jpg",
+      "featured": false,
+      "version": 1,
+      "sceneCount": 3,
+      "endingCount": 2,
+      "endings": [
+        {
+          "id": "ferry-ending-harbour",
+          "title": "Harbour Lights"
+        },
+        {
+          "id": "ferry-ending-cabin",
+          "title": "The Empty Cabin"
+        }
+      ],
+      "duration": {
+        "minSeconds": 34.0,
+        "maxSeconds": 34.0
+      },
+      "startSceneId": "ferry-01"
+    }
+  ],
+  "graphs": {
+    "the-signal": {
+      "storyId": "the-signal",
+      "version": 1,
+      "startSceneId": "signal-01",
+      "scenes": {
+        "signal-01": {
+          "id": "signal-01",
+          "storyId": "the-signal",
+          "title": "The Mysterious Signal",
+          "videoUrl": "media/the-signal/signal-01.mp4",
+          "durationSeconds": 18.0,
+          "isEnding": false,
+          "decisionPrompt": "The pattern repeats every eleven seconds. What do you do?",
+          "choices": [
+            {
+              "id": "signal-01-investigate",
+              "label": "Investigate the abandoned station",
+              "nextSceneId": "signal-02"
+            },
+            {
+              "id": "signal-01-escape",
+              "label": "Leave the plateau now",
+              "nextSceneId": "signal-03"
+            }
+          ]
+        },
+        "signal-02": {
+          "id": "signal-02",
+          "storyId": "the-signal",
+          "title": "The Abandoned Station",
+          "videoUrl": "media/the-signal/signal-02.mp4",
+          "durationSeconds": 18.0,
+          "isEnding": false,
+          "decisionPrompt": "The console is still warm. The transmitter is armed.",
+          "choices": [
+            {
+              "id": "signal-02-reply",
+              "label": "Transmit a reply",
+              "nextSceneId": "signal-ending-contact"
+            },
+            {
+              "id": "signal-02-record",
+              "label": "Copy the data and walk away",
+              "nextSceneId": "signal-ending-lost"
+            }
+          ]
+        },
+        "signal-03": {
+          "id": "signal-03",
+          "storyId": "the-signal",
+          "title": "Escaping the Area",
+          "videoUrl": "media/the-signal/signal-03.mp4",
+          "durationSeconds": 18.0,
+          "isEnding": false,
+          "decisionPrompt": "The station lights are still blinking in the mirror.",
+          "choices": [
+            {
+              "id": "signal-03-return",
+              "label": "Turn back toward the station",
+              "nextSceneId": "signal-02"
+            },
+            {
+              "id": "signal-03-drive",
+              "label": "Keep driving",
+              "nextSceneId": "signal-ending-lost"
+            }
+          ]
+        },
+        "signal-ending-contact": {
+          "id": "signal-ending-contact",
+          "storyId": "the-signal",
+          "title": "First Contact",
+          "videoUrl": "media/the-signal/signal-ending-contact.mp4",
+          "durationSeconds": 16.0,
+          "isEnding": true,
+          "decisionPrompt": null,
+          "choices": []
+        },
+        "signal-ending-lost": {
+          "id": "signal-ending-lost",
+          "storyId": "the-signal",
+          "title": "The Lost Transmission",
+          "videoUrl": "media/the-signal/signal-ending-lost.mp4",
+          "durationSeconds": 16.0,
+          "isEnding": true,
+          "decisionPrompt": null,
+          "choices": []
+        }
+      }
+    },
+    "beyond-the-door": {
+      "storyId": "beyond-the-door",
+      "version": 1,
+      "startSceneId": "door-01",
+      "scenes": {
+        "door-01": {
+          "id": "door-01",
+          "storyId": "beyond-the-door",
+          "title": "The Door",
+          "videoUrl": "media/beyond-the-door/door-01.mp4",
+          "durationSeconds": 18.0,
+          "isEnding": false,
+          "decisionPrompt": "A voice says your name from the other side.",
+          "choices": [
+            {
+              "id": "door-01-open",
+              "label": "Open the door",
+              "nextSceneId": "door-ending-other"
+            },
+            {
+              "id": "door-01-leave",
+              "label": "Walk away and sleep",
+              "nextSceneId": "door-ending-morning"
+            }
+          ]
+        },
+        "door-ending-other": {
+          "id": "door-ending-other",
+          "storyId": "beyond-the-door",
+          "title": "The Other Room",
+          "videoUrl": "media/beyond-the-door/door-ending-other.mp4",
+          "durationSeconds": 16.0,
+          "isEnding": true,
+          "decisionPrompt": null,
+          "choices": []
+        },
+        "door-ending-morning": {
+          "id": "door-ending-morning",
+          "storyId": "beyond-the-door",
+          "title": "An Ordinary Morning",
+          "videoUrl": "media/beyond-the-door/door-ending-morning.mp4",
+          "durationSeconds": 16.0,
+          "isEnding": true,
+          "decisionPrompt": null,
+          "choices": []
+        }
+      }
+    },
+    "the-last-ferry": {
+      "storyId": "the-last-ferry",
+      "version": 1,
+      "startSceneId": "ferry-01",
+      "scenes": {
+        "ferry-01": {
+          "id": "ferry-01",
+          "storyId": "the-last-ferry",
+          "title": "Last Departure",
+          "videoUrl": "media/the-last-ferry/ferry-01.mp4",
+          "durationSeconds": 18.0,
+          "isEnding": false,
+          "decisionPrompt": "The lights below deck flicker. Where do you go?",
+          "choices": [
+            {
+              "id": "ferry-01-deck",
+              "label": "Stay on the open deck",
+              "nextSceneId": "ferry-ending-harbour"
+            },
+            {
+              "id": "ferry-01-below",
+              "label": "Go below deck",
+              "nextSceneId": "ferry-ending-cabin"
+            }
+          ]
+        },
+        "ferry-ending-harbour": {
+          "id": "ferry-ending-harbour",
+          "storyId": "the-last-ferry",
+          "title": "Harbour Lights",
+          "videoUrl": "media/the-last-ferry/ferry-ending-harbour.mp4",
+          "durationSeconds": 16.0,
+          "isEnding": true,
+          "decisionPrompt": null,
+          "choices": []
+        },
+        "ferry-ending-cabin": {
+          "id": "ferry-ending-cabin",
+          "storyId": "the-last-ferry",
+          "title": "The Empty Cabin",
+          "videoUrl": "media/the-last-ferry/ferry-ending-cabin.mp4",
+          "durationSeconds": 16.0,
+          "isEnding": true,
+          "decisionPrompt": null,
+          "choices": []
+        }
+      }
+    }
+  }
+}
