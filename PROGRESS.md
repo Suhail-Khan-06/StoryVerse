@@ -16,12 +16,20 @@ Last updated: 2026-12-03.
 - [x] Jest: **95 passed (9 suites)**. `expo lint`: 0 problems. `tsc`:
   clean.
 - [x] Playwright: **18/18 passed** in Google Chrome against the dev server
-  and API, with real H.264 playback through both Signal endings.
-  - That run predates a later refactor for the React Compiler lint rules:
-    Reanimated `.get()`/`.set()`, `useSyncExternalStore` hydration, Explore
-    genre derived from the URL, and a player-control helper.
-  - Jest, lint and types pass after the refactor, but **the e2e suite
-    hasn't been re-run since**. See the blockers below.
+  and API, with real H.264 playback through both Signal endings. Re-run
+  after the React Compiler lint refactor and after the layout fixes below.
+- [x] Screenshots: 22 real captures (desktop and phone) in
+  `docs/screenshots/`, including the choice overlay, the ending screen and a
+  populated Library. The key screens were reviewed by eye.
+- [x] Fixed while reviewing those screenshots:
+  - Web `Link asChild` rows lost all their styles (Radix `Slot` spreads a
+    function-form `style` into `{}`). Fixed with `components/LinkPressable`,
+    and a Playwright check now asserts the row layout (it fails without
+    the fix).
+  - Library and Details columns used `flex: 1` in the phone stack, so a
+    section could shrink below its content and overlap the next one.
+  - The ending panel's scrim let the video's burned-in ending title ghost
+    through behind the panel's own title.
 - [x] Web export + local preview (`:4175`): builds; the labelled offline
   catalogue, same-origin video playback and zero console errors checked in
   Chrome.
@@ -34,10 +42,8 @@ Last updated: 2026-12-03.
 
 | Item | Status |
 |---|---|
-| Re-run Playwright after the lint refactor | Needs the dev servers. They were stopped by Claude Code under low system memory and are not restarted without approval. |
 | Android emulator smoke test (dev build via `expo run:android`) | Not started. A Gradle build plus Metro needs several GB of RAM, so it needs approval given the memory pressure and the shared emulator. |
 | Release APK via Gradle | Not started (same constraint). |
-| Committed screenshots in `docs/screenshots/` | Captured and reviewed during development, but not committed. They should be re-captured after the latest UI fixes, which needs the dev servers. |
 | GitHub remote, push, Actions run | Waiting for the owner's approval. |
 | Cloudflare Pages / Render deployment | Waiting for the owner's accounts and approval. |
 | Project license (code) and media license confirmation | Owner's decision. |
