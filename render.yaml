@@ -1,0 +1,22 @@
+# Render Blueprint for the StoryVerse API (free instance type).
+# The SQLite database is rebuilt from content/stories.json on every start,
+# so the ephemeral filesystem of a free instance is fine.
+services:
+  - type: web
+    name: storyverse-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: APP_ENV
+        value: production
+      - key: SERVE_MEDIA
+        value: 'false'
+      # Comma-separated web origins allowed by CORS, e.g. https://storyverse.pages.dev
+      - key: CORS_ORIGINS
+        sync: false
