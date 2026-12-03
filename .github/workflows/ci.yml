@@ -67,12 +67,14 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
-      - name: Export static site (media served from the same origin)
+      - name: Export static site (public settings from mobile/.env.production)
         run: npm run export:web
-        env:
-          EXPO_PUBLIC_MEDIA_BASE_URL: same-origin
-          # Set EXPO_PUBLIC_API_BASE_URL as a repository variable once the API is deployed.
-          EXPO_PUBLIC_API_BASE_URL: ${{ vars.EXPO_PUBLIC_API_BASE_URL }}
+      - name: Cloudflare Worker range tests
+        working-directory: .
+        run: node --test cloudflare/worker.test.mjs
+      - name: Validate wrangler.jsonc against the export
+        working-directory: .
+        run: npx --yes wrangler@4 deploy --dry-run
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist

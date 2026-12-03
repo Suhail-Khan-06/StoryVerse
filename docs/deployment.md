@@ -45,6 +45,19 @@ into `dist/media`. `wrangler.jsonc` sets
 `/watch/the-signal` load `index.html`. `public/_headers` sets the caching and
 security headers.
 
+**Video seeking needs the Worker script.** Cloudflare's asset server answers
+`Range` requests with the whole file (200). The browser then reports the
+video as not seekable: on the live site, seeking left playback at the
+start. Safari won't play such video at all.
+
+`cloudflare/worker.mjs` runs only for `/media/*` (`run_worker_first`) and
+returns 206/416 responses with `Content-Range`, plus the media headers that
+`_headers` can't apply to Worker responses. All other paths are still served
+as plain static assets.
+
+`node --test cloudflare/worker.test.mjs` covers the range logic, and CI runs
+it with a `wrangler deploy --dry-run`.
+
 Dashboard setup (Workers & Pages, then Create application, then From Git
 repository):
 
