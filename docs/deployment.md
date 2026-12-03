@@ -1,8 +1,12 @@
 # Deployment
 
-Nothing in this document has been deployed yet. Every step below needs the
-repository owner's accounts and approval. The free tiers are enough; no
-paid resources are needed.
+Live deployments, all on free tiers:
+
+- Web: https://storyverse.suhail-khan-300406.workers.dev (Cloudflare Workers
+  static assets).
+- API: https://storyverse-api-58yr.onrender.com (Render).
+
+No paid resources are used.
 
 ## Environment variables
 

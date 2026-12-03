@@ -2,6 +2,12 @@
 
 **Every choice changes the story.**
 
+**Live demo:** https://storyverse.suhail-khan-300406.workers.dev · API: https://storyverse-api-58yr.onrender.com/api/v1/health
+
+The API runs on Render's free tier, so after a period of inactivity the
+first load can take around 50 seconds. Until it answers, the app shows its
+labelled offline catalogue.
+
 StoryVerse is an interactive branching-video app built with Expo and React
 Native. Each story is a short film split into scenes. When a scene finishes,
 you choose what happens next, and different choices lead to different endings.

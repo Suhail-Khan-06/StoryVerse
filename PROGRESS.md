@@ -44,8 +44,18 @@ Last updated: 2026-12-03.
 - [x] **API live on Render (free)**: https://storyverse-api-58yr.onrender.com.
   Health reports production with 3 stories; CORS allows only the configured
   web origin.
-- [x] Cloudflare Workers static-assets config (`wrangler.jsonc`), validated
-  with `wrangler deploy --dry-run` and `wrangler dev`. EAS profiles written.
+- [x] **Web app live on Cloudflare (Workers static assets, free)**:
+  https://storyverse.suhail-khan-300406.workers.dev
+  - **Playwright against the live site: 18/18 passed** in Chrome. Live API
+    data, real H.264 playback from Cloudflare, both endings, offline
+    fallback and responsive layouts.
+  - Found on the live site: Cloudflare's asset server ignored `Range`, so
+    videos were not seekable. Fixed with a media-only Worker
+    (`cloudflare/worker.mjs`, 5 unit tests). Live check: `seekable` 0–18 s,
+    and seeking to the end finishes the scene.
+  - CI on the fix commit passed:
+    [run 47180273967](https://github.com/Suhail-Khan-06/StoryVerse/actions/runs/47180273967).
+- [x] EAS profiles written.
 - [x] Docs: README, architecture, testing, deployment, media attribution,
   learning guide, demo script.
 
@@ -55,7 +65,6 @@ Last updated: 2026-12-03.
 |---|---|
 | Android dev build / emulator smoke test (`expo run:android`) | Not started. Expo Go on a physical phone covers the JS app; a native build needs several GB of RAM. |
 | Release APK via Gradle | Not started (same constraint). |
-| Cloudflare web deployment | Config ready; the owner is creating the Worker from the dashboard. |
 
 ## Known limitations
 
