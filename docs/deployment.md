@@ -51,8 +51,9 @@ repository):
 - Project name: `storyverse`. It must match `name` in `wrangler.jsonc`.
 - Build command: `cd mobile && npm ci && npm run export:web`
 - Deploy command: `npx wrangler deploy`
-- Build variables: the two `EXPO_PUBLIC_*` values above, plus
-  `NODE_VERSION=22`.
+- Build variables: none needed. `mobile/.env.production` holds the public
+  `EXPO_PUBLIC_*` values for production builds, and `.node-version` pins
+  Node 22. Values set as build variables would override the file.
 
 The site is then served at `https://storyverse.<account-subdomain>.workers.dev`.
 Put that origin in the API's `CORS_ORIGINS`.

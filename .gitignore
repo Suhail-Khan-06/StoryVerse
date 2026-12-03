@@ -9,6 +9,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Public production build settings (EXPO_PUBLIC_* only, no secrets).
+!mobile/.env.production
 *.keystore
 *.jks
 *.p12
