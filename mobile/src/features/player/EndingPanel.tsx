@@ -72,7 +72,7 @@ export function EndingPanel({ endingTitle, endings, discovered, onRestart, onDet
 }
 
 const styles = StyleSheet.create({
-  root: { backgroundColor: colors.scrimStrong, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xxl },
+  root: { backgroundColor: colors.scrimSolid, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xxl },
   content: { alignItems: 'center', gap: space.lg, maxWidth: 560, width: '100%' },
   title: { textAlign: 'center', fontFamily: 'InstrumentSerif_400Regular_Italic' },
   list: { gap: space.sm, alignSelf: 'center' },

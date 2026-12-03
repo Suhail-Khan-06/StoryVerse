@@ -1,9 +1,10 @@
 import { Link, useRouter } from 'expo-router';
 import { useMemo, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { focusRing, IconButton, type InteractionState } from '@/components/Button';
+import { focusRing, IconButton } from '@/components/Button';
+import { LinkPressable } from '@/components/LinkPressable';
 import { EndingDots } from '@/components/EndingDots';
 import { Page } from '@/components/Page';
 import { PosterImage } from '@/components/PosterImage';
@@ -94,7 +95,7 @@ export default function LibraryScreen() {
   return (
     <Page title="Library" subtitle="Saved on this device" testID="library-screen" contentStyle={styles.content}>
       <View style={[styles.columns, isWide && styles.columnsWide]}>
-        <View style={styles.column}>
+        <View style={[styles.column, isWide && styles.columnWide]}>
           <Section title="Continue watching" testID="library-continue">
             {inProgress.length === 0 ? (
               <EmptyLine text="Nothing in progress." />
@@ -144,7 +145,7 @@ export default function LibraryScreen() {
           </Section>
         </View>
 
-        <View style={styles.column}>
+        <View style={[styles.column, isWide && styles.columnWide]}>
           <Section title="Completed" caption="Endings you have reached" testID="library-completed">
             {completed.length === 0 ? (
               <EmptyLine text="Finish a story to start collecting endings." />
@@ -198,13 +199,10 @@ function LibraryRow({ story, subtitle, action, footer }: { story: StorySummary; 
   return (
     <View style={styles.row} testID={`library-row-${story.id}`}>
       <Link href={{ pathname: '/story/[id]', params: { id: story.id } }} asChild>
-        <Pressable
+        <LinkPressable
           accessibilityRole="link"
           accessibilityLabel={`${story.title}${subtitle ? `, ${subtitle}` : ''}`}
-          style={(s) => {
-            const st = s as InteractionState;
-            return [styles.rowMain, (st.hovered || st.pressed) && styles.rowActive, focusRing(st)];
-          }}
+          interactionStyle={(st) => [styles.rowMain, (st.hovered || st.pressed) && styles.rowActive, focusRing(st)]}
         >
           <View style={styles.thumb}>
             <PosterImage path={story.posterUrl} alt={null} aspectRatio={2 / 3} />
@@ -220,7 +218,7 @@ function LibraryRow({ story, subtitle, action, footer }: { story: StorySummary; 
             ) : null}
             {footer}
           </View>
-        </Pressable>
+        </LinkPressable>
       </Link>
       {action}
     </View>
@@ -231,7 +229,10 @@ const styles = StyleSheet.create({
   content: { gap: space.x3 },
   columns: { gap: space.x4 },
   columnsWide: { flexDirection: 'row', alignItems: 'flex-start' },
-  column: { flex: 1, gap: space.x4 },
+  column: { gap: space.x4 },
+  // Only side by side: flex:1 in a vertical stack sets flexBasis 0 and lets a
+  // column shrink below its content, so the sections overlapped on phones.
+  columnWide: { flex: 1 },
   list: { gap: space.sm },
   emptyLine: { paddingVertical: space.lg, paddingHorizontal: space.lg, borderRadius: radii.md, backgroundColor: colors.surface },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, backgroundColor: colors.surface, borderRadius: radii.md, paddingRight: space.sm },

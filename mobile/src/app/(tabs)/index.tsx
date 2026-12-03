@@ -1,10 +1,11 @@
 import { Feather } from '@expo/vector-icons';
 import { Link, useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { focusRing, IconButton, type InteractionState } from '@/components/Button';
+import { focusRing, IconButton } from '@/components/Button';
+import { LinkPressable } from '@/components/LinkPressable';
 import { ConnectivityBanner } from '@/components/ConnectivityBanner';
 import { Page } from '@/components/Page';
 import { Section } from '@/components/Section';
@@ -98,14 +99,11 @@ export default function DiscoverScreen() {
           <View style={[styles.genres, isWide && styles.genresWide]}>
             {categories.data.data.map((c) => (
               <Link key={c.id} href={{ pathname: '/explore', params: { genre: c.id } }} asChild>
-                <Pressable
+                <LinkPressable
                   accessibilityRole="link"
                   accessibilityLabel={`${c.name}: ${c.storyCount} ${c.storyCount === 1 ? 'story' : 'stories'}`}
                   testID={`genre-${c.id}`}
-                  style={(s) => {
-                    const st = s as InteractionState;
-                    return [styles.genre, isWide && styles.genreWide, (st.hovered || st.pressed) && styles.genreActive, focusRing(st)];
-                  }}
+                  interactionStyle={(st) => [styles.genre, isWide && styles.genreWide, (st.hovered || st.pressed) && styles.genreActive, focusRing(st)]}
                 >
                   <View style={styles.genreText}>
                     <AppText variant="heading">{c.name}</AppText>
@@ -114,7 +112,7 @@ export default function DiscoverScreen() {
                     </AppText>
                   </View>
                   <Feather name="arrow-right" size={18} color={colors.textMuted} />
-                </Pressable>
+                </LinkPressable>
               </Link>
             ))}
           </View>

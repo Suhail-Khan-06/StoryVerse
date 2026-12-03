@@ -65,7 +65,7 @@ function Details({ story }: { story: StoryDetail }) {
       <View style={[styles.posterCol, isWide && styles.posterColWide]}>
         <PosterImage path={story.posterUrl} alt={`${story.title} poster`} aspectRatio={2 / 3} priority="high" radius={radii.md} />
       </View>
-      <View style={styles.info}>
+      <View style={[styles.info, isWide && styles.infoWide]}>
         <AppText variant="label" tone="accent">
           {story.genreName}
         </AppText>
@@ -147,7 +147,7 @@ function DetailsSkeleton() {
       <View style={[styles.posterCol, isWide && styles.posterColWide]}>
         <Skeleton aspectRatio={2 / 3} radius={radii.md} />
       </View>
-      <View style={styles.info}>
+      <View style={[styles.info, isWide && styles.infoWide]}>
         <Skeleton width={100} height={14} />
         <Skeleton width="60%" height={44} />
         <Skeleton width="90%" height={16} />
@@ -166,7 +166,9 @@ const styles = StyleSheet.create({
   detailsWide: { flexDirection: 'row', alignItems: 'flex-start', gap: space.x5 },
   posterCol: { width: '62%', maxWidth: 320, alignSelf: 'center' },
   posterColWide: { width: 340, maxWidth: 340, alignSelf: 'flex-start' },
-  info: { flex: 1, gap: space.md },
+  info: { gap: space.md },
+  // flex:1 only beside the poster; in the phone stack it would set flexBasis 0.
+  infoWide: { flex: 1 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: space.lg, marginTop: space.xs },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   synopsis: { maxWidth: 620 },

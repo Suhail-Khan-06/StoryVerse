@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { selectDiscovered, selectProgress, useProgressStore } from '@/stores/progressStore';
 import { radii, space } from '@/theme/tokens';
@@ -9,6 +9,7 @@ import { formatEndings, formatRuntime } from '@/utils/format';
 
 import { AppText } from './AppText';
 import { focusRing, type InteractionState } from './Button';
+import { LinkPressable } from './LinkPressable';
 import { PosterImage } from './PosterImage';
 
 interface StoryCardProps {
@@ -36,11 +37,11 @@ export const StoryCard = memo(function StoryCard({ story, width }: StoryCardProp
 
   return (
     <Link href={{ pathname: '/story/[id]', params: { id: story.id } }} asChild>
-      <Pressable
+      <LinkPressable
         accessibilityRole="link"
         accessibilityLabel={`${story.title}. ${story.genreName}, ${formatEndings(story.endingCount)}.${status ? ` ${status}.` : ''}`}
         testID={`story-card-${story.id}`}
-        style={(s) => [styles.card, width ? { width } : null, focusRing(s as InteractionState)]}
+        interactionStyle={(state) => [styles.card, width ? { width } : null, focusRing(state)]}
       >
         {(s) => {
           const state = s as InteractionState;
@@ -65,7 +66,7 @@ export const StoryCard = memo(function StoryCard({ story, width }: StoryCardProp
             </>
           );
         }}
-      </Pressable>
+      </LinkPressable>
     </Link>
   );
 });

@@ -38,6 +38,9 @@ python scripts/build_fallback.py --check    # CI freshness check
   never fall back.
 - `EXPO_PUBLIC_*` values are public. Never put secrets in them, and don't
   relax the production HTTPS host checks in `services/config.ts`.
+- Inside `<Link asChild>`, use `components/LinkPressable` with
+  `interactionStyle`, not a `Pressable` with a function `style`. On web the
+  router's Slot drops function styles.
 - Jest test files don't belong under `src/app/`, because Expo Router would
   treat them as routes.
 - No Docker, PostgreSQL, Redux, Firebase, microservices or authentication

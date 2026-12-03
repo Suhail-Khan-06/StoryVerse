@@ -13,6 +13,9 @@ test('discover → details → watchlist → library, and it survives a reload',
 
   await page.goto('/library');
   await expect(byTestId(page, 'library-watchlist')).toContainText('Beyond the Door');
+  // Regression: <Link asChild> once dropped the Pressable's function-form
+  // style on web, collapsing this row into a vertical stack.
+  await expect(page.locator('[data-testid="library-row-beyond-the-door"] a')).toHaveCSS('flex-direction', 'row');
   await page.reload();
   await expect(byTestId(page, 'library-watchlist')).toContainText('Beyond the Door');
 

@@ -26,6 +26,8 @@ export const colors = {
   warning: '#FBBF24',
   scrim: 'rgba(5, 6, 10, 0.72)',
   scrimStrong: 'rgba(5, 6, 10, 0.88)',
+  /** Ending panel: the scene's last frame is its own title card, so it must not show through. */
+  scrimSolid: 'rgba(5, 6, 10, 0.985)',
   black: '#000000',
   focus: '#C4B5FD',
 } as const;
