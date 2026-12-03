@@ -52,7 +52,11 @@ export interface ResolveInput {
 export function resolveEndpoints(input: ResolveInput): EndpointConfig {
   const { envApi, envMedia, isDev, platform, metroHostUri, location } = input;
   let api: string | null = envApi?.trim() ? trimSlash(envApi.trim()) : null;
-  let media: string | null = envMedia?.trim() ? trimSlash(envMedia.trim()) : null;
+  // "same-origin" (or "/") means "the site that served this app": a web export
+  // with the media copied into it. "same-origin" is preferred because some
+  // shells (Git Bash on Windows) rewrite a bare "/" into a filesystem path.
+  const mediaIsSameOrigin = envMedia?.trim() === '/' || envMedia?.trim().toLowerCase() === 'same-origin';
+  let media: string | null = envMedia?.trim() && !mediaIsSameOrigin ? trimSlash(envMedia.trim()) : null;
   let reason: string | undefined;
 
   if (!api && isDev) {
@@ -68,14 +72,16 @@ export function resolveEndpoints(input: ResolveInput): EndpointConfig {
     }
   }
 
-  if (!media && platform === 'web' && location && envMedia?.trim() === '/') {
-    media = location.origin;
-  }
+  // Same-origin media cannot point at the wrong host, so it is exempt from
+  // the production checks below.
+  const sameOriginMedia = mediaIsSameOrigin && platform === 'web' && !!location;
+  if (sameOriginMedia) media = location!.origin;
   if (!media) media = api;
 
   if (!isDev) {
     for (const [label, value] of [['API', api], ['media', media]] as const) {
       const host = value ? hostOf(value) : null;
+      if (label === 'media' && sameOriginMedia) continue;
       if (value && (!host || LOCAL_HOSTS.has(host) || !value.startsWith('https://'))) {
         reason = `${label} URL ${value} is not a public HTTPS endpoint; ignored in production`;
         if (label === 'API') api = null;

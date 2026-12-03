@@ -49,7 +49,7 @@
     "lint": "expo lint",
     "test": "jest",
     "test:ci": "jest --ci --coverage=false",
-    "export:web": "expo export --platform web",
+    "export:web": "expo export --platform web && node ../scripts/copy-media.mjs",
     "preview:web": "node ../scripts/serve-dist.mjs --port 4175",
     "e2e": "playwright test",
     "doctor": "expo-doctor"

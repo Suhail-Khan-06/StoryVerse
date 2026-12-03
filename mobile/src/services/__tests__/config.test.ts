@@ -31,6 +31,12 @@ describe('resolveEndpoints', () => {
     expect(resolveEndpoints({ envMedia: '/', isDev: true, platform: 'web', location: web }).mediaBaseUrl).toBe('http://localhost:8093');
   });
 
+  it.each(['/', 'same-origin'])('allows same-origin media (%s) in a production web export, even on localhost', (envMedia) => {
+    const r = resolveEndpoints({ envMedia, isDev: false, platform: 'web', location: { protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:4175' } });
+    expect(r.mediaBaseUrl).toBe('http://localhost:4175');
+    expect(r.apiBaseUrl).toBeNull(); // the API still has to be a public HTTPS endpoint
+  });
+
   it.each([
     ['plain http', 'http://api.example.dev'],
     ['localhost', 'https://localhost:8013'],

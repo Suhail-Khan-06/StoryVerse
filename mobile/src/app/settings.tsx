@@ -33,11 +33,11 @@ export default function SettingsScreen() {
       contentStyle={styles.content}
     >
       <Group title="Playback">
-        <Row label="Start videos muted" hint="Also lets videos autoplay in browsers that block sound.">
+        <Row label="Mute sound" hint="Remembered between sessions. Starting muted also lets videos autoplay in browsers that block sound.">
           <Switch
             value={muted}
             onValueChange={setMuted}
-            accessibilityLabel="Start videos muted"
+            accessibilityLabel="Mute sound"
             trackColor={{ true: colors.accent, false: colors.border }}
             thumbColor={colors.text}
             testID="pref-muted"
