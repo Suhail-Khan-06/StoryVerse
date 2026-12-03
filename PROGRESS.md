@@ -33,8 +33,14 @@ Last updated: 2026-12-03.
 - [x] Web export + local preview (`:4175`): builds; the labelled offline
   catalogue, same-origin video playback and zero console errors checked in
   Chrome.
-- [x] CI workflows, Render blueprint, EAS profiles, Pages
-  headers/redirects (written but **not run remotely**).
+- [x] **GitHub Actions CI passed on GitHub**: [run 47169642683](https://github.com/Suhail-Khan-06/StoryVerse/actions/runs/47169642683).
+  All 4 jobs succeeded: backend pytest, mobile lint/types/Jest, web export,
+  and Playwright in Chrome. Repository: https://github.com/Suhail-Khan-06/StoryVerse
+- [x] Physical Android phone (Expo Go, development server over the PC's
+  hotspot connection, API at the Metro host's LAN address): the app loads and
+  runs. The owner reported it "works fine"; a detailed checklist is pending.
+- [x] Render blueprint, EAS profiles, Pages headers/redirects (written, not
+  deployed).
 - [x] Docs: README, architecture, testing, deployment, media attribution,
   learning guide, demo script.
 
@@ -42,9 +48,8 @@ Last updated: 2026-12-03.
 
 | Item | Status |
 |---|---|
-| Android emulator smoke test (dev build via `expo run:android`) | Not started. A Gradle build plus Metro needs several GB of RAM, so it needs approval given the memory pressure and the shared emulator. |
+| Android dev build / emulator smoke test (`expo run:android`) | Not started. Expo Go on a physical phone covers the JS app; a native build needs several GB of RAM. |
 | Release APK via Gradle | Not started (same constraint). |
-| GitHub remote, push, Actions run | Waiting for the owner's approval. |
 | Cloudflare Pages / Render deployment | Waiting for the owner's accounts and approval. |
 
 ## Known limitations

@@ -103,5 +103,6 @@ explains that no media server is configured.
 `.github/workflows/ci.yml` runs backend validation and pytest, checks the
 bundled fallback is fresh, runs lint, types and Jest, builds the web
 export as an artifact, and runs Playwright against real servers in Google
-Chrome. It hasn't run remotely yet. Results only count once a real
-workflow run on GitHub succeeds.
+Chrome. The first run on GitHub
+([47169642683](https://github.com/Suhail-Khan-06/StoryVerse/actions/runs/47169642683))
+passed all four jobs.
