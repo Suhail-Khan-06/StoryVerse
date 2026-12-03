@@ -38,7 +38,9 @@ Last updated: 2026-12-03.
   and Playwright in Chrome. Repository: https://github.com/Suhail-Khan-06/StoryVerse
 - [x] Physical Android phone (Expo Go, development server over the PC's
   hotspot connection, API at the Metro host's LAN address): the app loads and
-  runs. The owner reported it "works fine"; a detailed checklist is pending.
+  runs. The owner went through the checklist (playback with sound, choices,
+  both endings, controls, back button, persistence after restart, offline
+  fallback) and reported everything working.
 - [x] Render blueprint, EAS profiles, Pages headers/redirects (written, not
   deployed).
 - [x] Docs: README, architecture, testing, deployment, media attribution,
