@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers.
+# Response headers for Cloudflare static hosting (Workers static assets or Pages).
 /media/*
   Cache-Control: public, max-age=86400
   Access-Control-Allow-Origin: *

@@ -41,8 +41,11 @@ Last updated: 2026-12-03.
   runs. The owner went through the checklist (playback with sound, choices,
   both endings, controls, back button, persistence after restart, offline
   fallback) and reported everything working.
-- [x] Render blueprint, EAS profiles, Pages headers/redirects (written, not
-  deployed).
+- [x] **API live on Render (free)**: https://storyverse-api-58yr.onrender.com.
+  Health reports production with 3 stories; CORS allows only the configured
+  web origin.
+- [x] Cloudflare Workers static-assets config (`wrangler.jsonc`), validated
+  with `wrangler deploy --dry-run` and `wrangler dev`. EAS profiles written.
 - [x] Docs: README, architecture, testing, deployment, media attribution,
   learning guide, demo script.
 
@@ -52,7 +55,7 @@ Last updated: 2026-12-03.
 |---|---|
 | Android dev build / emulator smoke test (`expo run:android`) | Not started. Expo Go on a physical phone covers the JS app; a native build needs several GB of RAM. |
 | Release APK via Gradle | Not started (same constraint). |
-| Cloudflare Pages / Render deployment | Waiting for the owner's accounts and approval. |
+| Cloudflare web deployment | Config ready; the owner is creating the Worker from the dashboard. |
 
 ## Known limitations
 

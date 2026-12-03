@@ -51,6 +51,6 @@ licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/li
 ## Budget
 
 There are 11 scenes of 16–18 s each, between 0.97 MB and 4.9 MB per file,
-about 20.5 MiB in total. Every file is well under Cloudflare Pages' 25 MiB
+about 20.5 MiB in total. Every file is well under Cloudflare's 25 MiB
 per-file limit, and `scripts/copy-media.mjs` enforces that limit when it
 exports.

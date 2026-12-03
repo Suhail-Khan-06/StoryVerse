@@ -9,10 +9,10 @@ paid resources are needed.
 | Where | Variable | Purpose |
 |---|---|---|
 | App build | `EXPO_PUBLIC_API_BASE_URL` | Public HTTPS URL of the API (e.g. the Render URL). |
-| App build | `EXPO_PUBLIC_MEDIA_BASE_URL` | Media origin. `same-origin` for the web export; the Pages URL for native builds. |
+| App build | `EXPO_PUBLIC_MEDIA_BASE_URL` | Media origin. `same-origin` for the web export; the site's URL for native builds. |
 | API | `APP_ENV` | `production` turns on the strict defaults. |
-| API | `CORS_ORIGINS` | Comma-separated allowed web origins, e.g. `https://storyverse.pages.dev`. |
-| API | `SERVE_MEDIA` | `false` in production (Pages serves the media). |
+| API | `CORS_ORIGINS` | Comma-separated allowed web origins, e.g. `https://storyverse.<subdomain>.workers.dev`. |
+| API | `SERVE_MEDIA` | `false` in production (Cloudflare serves the media). |
 | API | `DATABASE_PATH` | SQLite file; rebuilt from `content/stories.json` at startup. |
 
 `EXPO_PUBLIC_*` values are compiled into the JavaScript bundle and readable
@@ -25,36 +25,53 @@ catalogue. This is deliberate. It keeps Android's default network security
 (no cleartext traffic) intact instead of weakening it to reach a dev
 server.
 
-## Web: Cloudflare Pages
+## Web: Cloudflare (Workers static assets)
+
+The web export is hosted as a Cloudflare Worker with static assets and no
+Worker script; `wrangler.jsonc` at the repo root configures it. (Cloudflare's
+dashboard now creates Workers from a Git repository; Pages would work the
+same way, since `_headers` is honoured by both.)
 
 ```bash
 cd mobile
 EXPO_PUBLIC_MEDIA_BASE_URL=same-origin EXPO_PUBLIC_API_BASE_URL=https://<api-host> npm run export:web
-npm run preview:web      # local check at http://127.0.0.1:4175
+npm run preview:web            # local check at http://127.0.0.1:4175
+cd .. && npx wrangler deploy --dry-run   # validates wrangler.jsonc against mobile/dist
 ```
 
-`export:web` runs `expo export --platform web` and then copies
-`content/media` into `dist/media`. `public/_redirects` gives the SPA
-fallback, and `public/_headers` sets the caching and security headers.
+`export:web` runs `expo export --platform web`, then copies `content/media`
+into `dist/media`. `wrangler.jsonc` sets
+`not_found_handling: "single-page-application"`, so deep links such as
+`/watch/the-signal` load `index.html`. `public/_headers` sets the caching and
+security headers.
 
-In the Pages project, use these settings:
+Dashboard setup (Workers & Pages, then Create application, then From Git
+repository):
 
+- Project name: `storyverse`. It must match `name` in `wrangler.jsonc`.
 - Build command: `cd mobile && npm ci && npm run export:web`
-- Output directory: `mobile/dist`
-- Environment variables: the two `EXPO_PUBLIC_*` values above, plus
+- Deploy command: `npx wrangler deploy`
+- Build variables: the two `EXPO_PUBLIC_*` values above, plus
   `NODE_VERSION=22`.
 
-Alternatively, `wrangler pages deploy mobile/dist` uploads the export
-built by CI.
+The site is then served at `https://storyverse.<account-subdomain>.workers.dev`.
+Put that origin in the API's `CORS_ORIGINS`.
 
-Locally verified: the export builds (34 MB including media). Served by
-`preview:web`, it shows the labelled bundled catalogue (no API configured),
-plays same-origin H.264 video and logs no console errors.
+Verified locally with `wrangler dev`:
+
+- SPA deep links return `index.html`.
+- `_headers` is applied: media caching and CORS, immutable `_expo/static`,
+  and `nosniff`.
+- In Chrome, a scene plays, seeks to its end and shows the choice overlay.
+- The build contains the configured API URL.
+
+From a non-allowed origin the live API correctly refuses CORS and the app
+shows the labelled bundled catalogue.
 
 ## API: Render (free web service)
 
 `render.yaml` is a Blueprint. After connecting the repository in Render,
-set `CORS_ORIGINS` to the Pages URL. Health is checked at
+set `CORS_ORIGINS` to the site's URL. Health is checked at
 `/api/v1/health`.
 
 Free instances sleep when idle. The first request after a sleep can take

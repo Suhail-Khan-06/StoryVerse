@@ -15,7 +15,7 @@ FastAPI service serves the catalogue.
 | **Media & motion** | expo-video, Reanimated 4, Gesture Handler 3 |
 | **API** | FastAPI, Pydantic 2, SQLite (`sqlite3`) |
 | **Tests** | Jest + jest-expo + React Native Testing Library, pytest, Playwright |
-| **Delivery** | GitHub Actions, Cloudflare Pages (web), Render free tier (API), EAS / Gradle (Android) |
+| **Delivery** | GitHub Actions, Cloudflare Workers static assets (web), Render free tier (API), EAS / Gradle (Android) |
 
 ## What it does
 
@@ -120,7 +120,7 @@ end-to-end tests run in Google Chrome.
 
 - [Architecture](docs/architecture.md): story engine, data flow, persistence, player lifecycle
 - [Testing](docs/testing.md): strategy, suites and how to run them
-- [Deployment](docs/deployment.md): Cloudflare Pages, Render, Android APK, environment variables
+- [Deployment](docs/deployment.md): Cloudflare, Render, Android APK, environment variables
 - [Media attribution](docs/media-attribution.md): how the videos are made and licensed
 - [Learning guide](docs/learning-guide.md): a guided tour of the codebase
 - [Demo script](docs/demo-script.md): a two-minute walkthrough

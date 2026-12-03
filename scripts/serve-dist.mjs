@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Minimal static server for previewing the production web export locally,
- * mirroring Cloudflare Pages: SPA fallback to index.html and HTTP Range
+ * mirroring Cloudflare static hosting: SPA fallback to index.html and HTTP Range
  * support (needed for video seeking). Development use only.
  *
  *   node scripts/serve-dist.mjs [--port 4175] [--dir mobile/dist]

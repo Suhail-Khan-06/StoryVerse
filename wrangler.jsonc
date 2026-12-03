@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets deployment of the web export.
+// Build:  cd mobile && npm ci && npm run export:web   (writes mobile/dist)
+// Deploy: npx wrangler deploy
+// No Worker script: Cloudflare serves mobile/dist directly. Unknown paths
+// fall back to index.html so Expo Router deep links (/story/x, /watch/x) load.
+{
+  "name": "storyverse",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./mobile/dist",
+    "not_found_handling": "single-page-application"
+  }
+}

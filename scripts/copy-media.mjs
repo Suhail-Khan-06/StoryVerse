@@ -2,7 +2,7 @@
 /**
  * Copy content/media (videos, posters, manifest) into the web export so the
  * static site serves its own media (EXPO_PUBLIC_MEDIA_BASE_URL=/).
- * Skips the generator cache. Fails if any file would exceed Cloudflare Pages'
+ * Skips the generator cache. Fails if any file would exceed Cloudflare's
  * 25 MiB per-file limit.
  *
  *   node scripts/copy-media.mjs [distDir]   (default: mobile/dist)
