@@ -13,7 +13,7 @@ Last updated: 2026-12-03.
 - [x] App: Discover, Explore, Details, Library, Settings and the
   interactive player, with responsive navigation (left rail on desktop,
   bottom tabs on mobile).
-- [x] Jest: **95 passed (9 suites)**. `expo lint`: 0 problems. `tsc`:
+- [x] Jest: **95 passed (9 suites)**. `expo-doctor`: 20/20 checks. `expo lint`: 0 problems. `tsc`:
   clean.
 - [x] Playwright: **18/18 passed** in Google Chrome against the dev server
   and API, with real H.264 playback through both Signal endings. Re-run
